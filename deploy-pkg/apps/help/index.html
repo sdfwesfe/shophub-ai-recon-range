@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopHub 帮助中心</title>
+  <meta name="description" content="ShopHub 优选商城帮助中心 - 购物指南、物流配送、售后服务、常见问题" />
+  <link rel="stylesheet" href="/help/static/style.css" />
+</head>
+<body>
+  <header class="hd">
+    <a href="/" class="brand">ShopHub <span>帮助中心</span></a>
+    <div class="search">
+      <input id="searchInput" type="text" placeholder="搜索问题关键词" />
+      <button id="searchBtn">搜索</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="side" id="sideNav">
+      <h3>分类</h3>
+      <a href="#shopping" class="nav-item active">购物指南</a>
+      <a href="#delivery" class="nav-item">物流配送</a>
+      <a href="#after-sale" class="nav-item">售后服务</a>
+      <a href="#payment" class="nav-item">支付方式</a>
+      <a href="#member" class="nav-item">会员权益</a>
+    </aside>
+
+    <main class="main" id="faqList">
+      <!-- 由 app.js 根据内嵌 JSON 渲染 -->
+    </main>
+  </div>
+
+  <!-- 内嵌 FAQ 数据 -->
+  <script type="application/json" id="faq-data">
+  [
+    { "cat": "shopping", "q": "如何注册账号？", "a": "点击首页右上角「注册」，填写用户名、邮箱和密码即可完成注册。" },
+    { "cat": "shopping", "q": "如何查找商品？", "a": "在搜索框输入关键词，或通过首页分类导航、商品列表页筛选查找商品。" },
+    { "cat": "shopping", "q": "如何下单购买？", "a": "进入商品详情页选择数量，加入购物车后点击「去结算」，填写收货信息提交订单即可。" },
+    { "cat": "delivery", "q": "支持哪些配送方式？", "a": "支持顺丰、圆通、中通等快递，部分商品支持次日达。" },
+    { "cat": "delivery", "q": "多久能发货？", "a": "现货商品一般在付款后 24 小时内发货，预售商品以商品页标注时间为准。" },
+    { "cat": "delivery", "q": "如何查询物流信息？", "a": "进入「我的订单」- 订单详情页即可查看物流轨迹。" },
+    { "cat": "after-sale", "q": "支持七天无理由退换吗？", "a": "支持。签收后 7 天内，商品完好不影响二次销售即可申请退换。" },
+    { "cat": "after-sale", "q": "如何申请售后？", "a": "进入「我的订单」- 订单详情，点击「申请售后」并填写原因即可。" },
+    { "cat": "payment", "q": "支持哪些支付方式？", "a": "支持支付宝、微信支付、银行卡等支付方式。" },
+    { "cat": "payment", "q": "支付失败怎么办？", "a": "请检查支付账户余额或网络后重试，如仍失败请联系客服。" },
+    { "cat": "member", "q": "会员有什么权益？", "a": "会员可享专属折扣、积分翻倍、生日礼包、优先客服等权益。" },
+    { "cat": "member", "q": "如何获得积分？", "a": "购物消费、评价商品、每日签到均可获得积分。" }
+  ]
+  </script>
+
+  <script src="/help/static/app.js"></script>
+</body>
+</html>

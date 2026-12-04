@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopHub 双12 超级会场</title>
+  <meta name="description" content="ShopHub 优选商城双12大促会场 - 限时秒杀、爆款直降、新人专享" />
+  <link rel="stylesheet" href="/campaign/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+</head>
+<body>
+  <div class="top">
+    <div class="top-inner">
+      <a href="/" class="brand">ShopHub</a>
+      <span class="title">双12 超级会场</span>
+      <span class="sub">全场直降 · 限时秒杀</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>双12 年终盛典</h1>
+    <p>爆款直降 · 领券再减 · 满额包邮</p>
+    <div class="countdown">
+      <span>距结束</span>
+      <b id="cd-h">00</b>:<b id="cd-m">00</b>:<b id="cd-s">00</b>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2 class="sec-title">🔥 限时秒杀</h2>
+    <div class="grid" id="seckill-list"></div>
+
+    <h2 class="sec-title">💥 爆款直降</h2>
+    <div class="grid" id="hot-list"></div>
+  </div>
+
+  <div class="footer">
+    <p>© ShopHub 优选商城 · 活动最终解释权归本公司所有</p>
+  </div>
+
+  <!-- 内嵌脚本: 倒计时 + 商品加载 + 抢购 -->
+  <script>
+    // 倒计时 (活动结束时间)
+    var endTime = Date.now() + 2 * 60 * 60 * 1000;
+    function tick() {
+      var diff = Math.max(0, endTime - Date.now());
+      var h = Math.floor(diff / 3600000);
+      var m = Math.floor(diff % 3600000 / 60000);
+      var s = Math.floor(diff % 60000 / 1000);
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      document.getElementById('cd-h').textContent = pad(h);
+      document.getElementById('cd-m').textContent = pad(m);
+      document.getElementById('cd-s').textContent = pad(s);
+    }
+    setInterval(tick, 1000);
+    tick();
+
+    // 商品加载 (真实接口)
+    function renderCard(p) {
+      return '<div class="card">'
+        + '<div class="cover"><img src="' + p.cover + '" alt="' + p.name + '" /></div>'
+        + '<div class="info"><div class="name">' + p.name + '</div>'
+        + '<div class="price">¥' + p.price + '</div>'
+        + '<button class="buy" data-id="' + p.id + '">立即抢购</button></div></div>';
+    }
+
+    $.getJSON('/api/v1/products', { page: 1, limit: 4, sort: 'sales', order: 'desc' }, function (res) {
+      $('#hot-list').html(res.data.list.map(renderCard).join(''));
+    });
+
+    $.getJSON('/api/v1/products', { page: 1, limit: 4, sort: 'price', order: 'asc' }, function (res) {
+      $('#seckill-list').html(res.data.list.map(renderCard).join(''));
+    });
+
+    // 抢购
+    $(document).on('click', '.buy', function () {
+      var id = $(this).data('id');
+      var token = localStorage.getItem('shophub_token');
+      if (!token) { alert('请先登录'); return; }
+      $.ajax({
+        url: '/api/v1/cart/items',
+        type: 'POST',
+        contentType: 'application/json',
+        headers: { Authorization: 'Bearer ' + token },
+        data: JSON.stringify({ productId: id, quantity: 1 }),
+        success: function () { alert('已加入购物车'); },
+        error: function () { alert('加入失败'); }
+      });
+    });
+  </script>
+</body>
+</html>

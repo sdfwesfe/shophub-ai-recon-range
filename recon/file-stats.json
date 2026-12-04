@@ -1,0 +1,579 @@
+{
+  "source": "shophub-deploy-20261204.tar.gz",
+  "verifiedAt": "2026-12-04",
+  "totalFiles": 87,
+  "totalBytes": 145775,
+  "byExtension": {
+    ".conf": {
+      "files": 1,
+      "lines": 44
+    },
+    ".css": {
+      "files": 5,
+      "lines": 92
+    },
+    ".html": {
+      "files": 5,
+      "lines": 182
+    },
+    ".js": {
+      "files": 16,
+      "lines": 1019
+    },
+    ".json": {
+      "files": 9,
+      "lines": 211
+    },
+    ".md": {
+      "files": 3,
+      "lines": 312
+    },
+    ".service": {
+      "files": 1,
+      "lines": 18
+    },
+    ".sh": {
+      "files": 1,
+      "lines": 100
+    },
+    ".ts": {
+      "files": 20,
+      "lines": 718
+    },
+    ".tsx": {
+      "files": 8,
+      "lines": 310
+    },
+    ".vue": {
+      "files": 18,
+      "lines": 904
+    }
+  },
+  "jsMapFiles": 0,
+  "builtAssetsIncluded": false,
+  "note": "No dist/ or .js.map in the archive; docs/TECH.md claims 44 JS / 36 maps for post-build output.",
+  "files": [
+    {
+      "path": "deploy-pkg/apps/admin/package.json",
+      "ext": ".json",
+      "bytes": 860,
+      "lines": 31
+    },
+    {
+      "path": "deploy-pkg/apps/admin/public/index.html",
+      "ext": ".html",
+      "bytes": 238,
+      "lines": 11
+    },
+    {
+      "path": "deploy-pkg/apps/admin/src/App.tsx",
+      "ext": ".tsx",
+      "bytes": 2153,
+      "lines": 66
+    },
+    {
+      "path": "deploy-pkg/apps/admin/src/api/http.ts",
+      "ext": ".ts",
+      "bytes": 673,
+      "lines": 26
+    },
+    {
+      "path": "deploy-pkg/apps/admin/src/api/index.ts",
+      "ext": ".ts",
+      "bytes": 933,
+      "lines": 14
+    },
+    {
+      "path": "deploy-pkg/apps/admin/src/index.tsx",
+      "ext": ".tsx",
+      "bytes": 296,
+      "lines": 12
+    },
+    {
+      "path": "deploy-pkg/apps/admin/src/pages/AuditLogs.tsx",
+      "ext": ".tsx",
+      "bytes": 860,
+      "lines": 31
+    },
+    {
+      "path": "deploy-pkg/apps/admin/src/pages/Dashboard.tsx",
+      "ext": ".tsx",
+      "bytes": 898,
+      "lines": 32
+    },
+    {
+      "path": "deploy-pkg/apps/admin/src/pages/Login.tsx",
+      "ext": ".tsx",
+      "bytes": 1200,
+      "lines": 36
+    },
+    {
+      "path": "deploy-pkg/apps/admin/src/pages/Orders.tsx",
+      "ext": ".tsx",
+      "bytes": 1272,
+      "lines": 43
+    },
+    {
+      "path": "deploy-pkg/apps/admin/src/pages/Products.tsx",
+      "ext": ".tsx",
+      "bytes": 1639,
+      "lines": 49
+    },
+    {
+      "path": "deploy-pkg/apps/admin/src/pages/Users.tsx",
+      "ext": ".tsx",
+      "bytes": 1299,
+      "lines": 41
+    },
+    {
+      "path": "deploy-pkg/apps/admin/src/style.css",
+      "ext": ".css",
+      "bytes": 2598,
+      "lines": 40
+    },
+    {
+      "path": "deploy-pkg/apps/admin/tsconfig.json",
+      "ext": ".json",
+      "bytes": 402,
+      "lines": 17
+    },
+    {
+      "path": "deploy-pkg/apps/admin/webpack.config.js",
+      "ext": ".js",
+      "bytes": 1257,
+      "lines": 53
+    },
+    {
+      "path": "deploy-pkg/apps/api/package.json",
+      "ext": ".json",
+      "bytes": 413,
+      "lines": 18
+    },
+    {
+      "path": "deploy-pkg/apps/api/src/db.js",
+      "ext": ".js",
+      "bytes": 4666,
+      "lines": 168
+    },
+    {
+      "path": "deploy-pkg/apps/api/src/middleware/auth.js",
+      "ext": ".js",
+      "bytes": 864,
+      "lines": 28
+    },
+    {
+      "path": "deploy-pkg/apps/api/src/routes/admin.js",
+      "ext": ".js",
+      "bytes": 5557,
+      "lines": 105
+    },
+    {
+      "path": "deploy-pkg/apps/api/src/routes/auth.js",
+      "ext": ".js",
+      "bytes": 3331,
+      "lines": 73
+    },
+    {
+      "path": "deploy-pkg/apps/api/src/routes/cart.js",
+      "ext": ".js",
+      "bytes": 2024,
+      "lines": 57
+    },
+    {
+      "path": "deploy-pkg/apps/api/src/routes/misc.js",
+      "ext": ".js",
+      "bytes": 1319,
+      "lines": 38
+    },
+    {
+      "path": "deploy-pkg/apps/api/src/routes/open.js",
+      "ext": ".js",
+      "bytes": 4199,
+      "lines": 96
+    },
+    {
+      "path": "deploy-pkg/apps/api/src/routes/orders.js",
+      "ext": ".js",
+      "bytes": 3457,
+      "lines": 76
+    },
+    {
+      "path": "deploy-pkg/apps/api/src/routes/payments.js",
+      "ext": ".js",
+      "bytes": 2392,
+      "lines": 48
+    },
+    {
+      "path": "deploy-pkg/apps/api/src/routes/products.js",
+      "ext": ".js",
+      "bytes": 3958,
+      "lines": 82
+    },
+    {
+      "path": "deploy-pkg/apps/api/src/seed.js",
+      "ext": ".js",
+      "bytes": 3737,
+      "lines": 58
+    },
+    {
+      "path": "deploy-pkg/apps/api/src/server.js",
+      "ext": ".js",
+      "bytes": 1266,
+      "lines": 45
+    },
+    {
+      "path": "deploy-pkg/apps/api/src/utils/response.js",
+      "ext": ".js",
+      "bytes": 599,
+      "lines": 18
+    },
+    {
+      "path": "deploy-pkg/apps/api/src/utils/sign.js",
+      "ext": ".js",
+      "bytes": 836,
+      "lines": 24
+    },
+    {
+      "path": "deploy-pkg/apps/campaign/index.html",
+      "ext": ".html",
+      "bytes": 3320,
+      "lines": 92
+    },
+    {
+      "path": "deploy-pkg/apps/campaign/static/style.css",
+      "ext": ".css",
+      "bytes": 1736,
+      "lines": 24
+    },
+    {
+      "path": "deploy-pkg/apps/help/index.html",
+      "ext": ".html",
+      "bytes": 3145,
+      "lines": 54
+    },
+    {
+      "path": "deploy-pkg/apps/help/static/app.js",
+      "ext": ".js",
+      "bytes": 1515,
+      "lines": 50
+    },
+    {
+      "path": "deploy-pkg/apps/help/static/style.css",
+      "ext": ".css",
+      "bytes": 1420,
+      "lines": 20
+    },
+    {
+      "path": "deploy-pkg/apps/open/angular.json",
+      "ext": ".json",
+      "bytes": 785,
+      "lines": 30
+    },
+    {
+      "path": "deploy-pkg/apps/open/package.json",
+      "ext": ".json",
+      "bytes": 741,
+      "lines": 27
+    },
+    {
+      "path": "deploy-pkg/apps/open/src/app/api.service.ts",
+      "ext": ".ts",
+      "bytes": 2638,
+      "lines": 77
+    },
+    {
+      "path": "deploy-pkg/apps/open/src/app/app.component.ts",
+      "ext": ".ts",
+      "bytes": 2044,
+      "lines": 42
+    },
+    {
+      "path": "deploy-pkg/apps/open/src/app/pages/app-detail.component.ts",
+      "ext": ".ts",
+      "bytes": 1639,
+      "lines": 44
+    },
+    {
+      "path": "deploy-pkg/apps/open/src/app/pages/apps.component.ts",
+      "ext": ".ts",
+      "bytes": 2242,
+      "lines": 74
+    },
+    {
+      "path": "deploy-pkg/apps/open/src/app/pages/debug.component.ts",
+      "ext": ".ts",
+      "bytes": 1960,
+      "lines": 59
+    },
+    {
+      "path": "deploy-pkg/apps/open/src/app/pages/docs.component.ts",
+      "ext": ".ts",
+      "bytes": 1536,
+      "lines": 32
+    },
+    {
+      "path": "deploy-pkg/apps/open/src/app/pages/stats.component.ts",
+      "ext": ".ts",
+      "bytes": 1108,
+      "lines": 38
+    },
+    {
+      "path": "deploy-pkg/apps/open/src/index.html",
+      "ext": ".html",
+      "bytes": 261,
+      "lines": 12
+    },
+    {
+      "path": "deploy-pkg/apps/open/src/main.ts",
+      "ext": ".ts",
+      "bytes": 943,
+      "lines": 16
+    },
+    {
+      "path": "deploy-pkg/apps/open/tsconfig.json",
+      "ext": ".json",
+      "bytes": 849,
+      "lines": 31
+    },
+    {
+      "path": "deploy-pkg/apps/site/app.vue",
+      "ext": ".vue",
+      "bytes": 1097,
+      "lines": 31
+    },
+    {
+      "path": "deploy-pkg/apps/site/assets/css/main.css",
+      "ext": ".css",
+      "bytes": 216,
+      "lines": 4
+    },
+    {
+      "path": "deploy-pkg/apps/site/nuxt.config.ts",
+      "ext": ".ts",
+      "bytes": 455,
+      "lines": 15
+    },
+    {
+      "path": "deploy-pkg/apps/site/package.json",
+      "ext": ".json",
+      "bytes": 298,
+      "lines": 15
+    },
+    {
+      "path": "deploy-pkg/apps/site/pages/about.vue",
+      "ext": ".vue",
+      "bytes": 853,
+      "lines": 20
+    },
+    {
+      "path": "deploy-pkg/apps/site/pages/index.vue",
+      "ext": ".vue",
+      "bytes": 1828,
+      "lines": 44
+    },
+    {
+      "path": "deploy-pkg/apps/site/pages/news.vue",
+      "ext": ".vue",
+      "bytes": 1118,
+      "lines": 28
+    },
+    {
+      "path": "deploy-pkg/apps/web/index.html",
+      "ext": ".html",
+      "bytes": 381,
+      "lines": 13
+    },
+    {
+      "path": "deploy-pkg/apps/web/package.json",
+      "ext": ".json",
+      "bytes": 466,
+      "lines": 22
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/App.vue",
+      "ext": ".vue",
+      "bytes": 1860,
+      "lines": 49
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/api/http.ts",
+      "ext": ".ts",
+      "bytes": 656,
+      "lines": 25
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/api/index.ts",
+      "ext": ".ts",
+      "bytes": 2233,
+      "lines": 59
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/components/Navbar.vue",
+      "ext": ".vue",
+      "bytes": 2276,
+      "lines": 59
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/components/ProductCard.vue",
+      "ext": ".vue",
+      "bytes": 1598,
+      "lines": 36
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/env.d.ts",
+      "ext": ".ts",
+      "bytes": 189,
+      "lines": 7
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/main.ts",
+      "ext": ".ts",
+      "bytes": 241,
+      "lines": 10
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/router/index.ts",
+      "ext": ".ts",
+      "bytes": 1566,
+      "lines": 28
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/stores/auth.ts",
+      "ext": ".ts",
+      "bytes": 931,
+      "lines": 35
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/stores/cart.ts",
+      "ext": ".ts",
+      "bytes": 964,
+      "lines": 35
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/style.css",
+      "ext": ".css",
+      "bytes": 243,
+      "lines": 4
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/types/index.ts",
+      "ext": ".ts",
+      "bytes": 935,
+      "lines": 57
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/views/CartView.vue",
+      "ext": ".vue",
+      "bytes": 2240,
+      "lines": 54
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/views/CheckoutView.vue",
+      "ext": ".vue",
+      "bytes": 2209,
+      "lines": 56
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/views/HomeView.vue",
+      "ext": ".vue",
+      "bytes": 1936,
+      "lines": 54
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/views/LoginView.vue",
+      "ext": ".vue",
+      "bytes": 1608,
+      "lines": 46
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/views/OrderDetailView.vue",
+      "ext": ".vue",
+      "bytes": 2694,
+      "lines": 73
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/views/OrderListView.vue",
+      "ext": ".vue",
+      "bytes": 1407,
+      "lines": 41
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/views/ProductDetailView.vue",
+      "ext": ".vue",
+      "bytes": 4276,
+      "lines": 104
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/views/ProductListView.vue",
+      "ext": ".vue",
+      "bytes": 3034,
+      "lines": 74
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/views/ProfileView.vue",
+      "ext": ".vue",
+      "bytes": 1216,
+      "lines": 42
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/views/RegisterView.vue",
+      "ext": ".vue",
+      "bytes": 1802,
+      "lines": 55
+    },
+    {
+      "path": "deploy-pkg/apps/web/src/views/SearchView.vue",
+      "ext": ".vue",
+      "bytes": 1311,
+      "lines": 38
+    },
+    {
+      "path": "deploy-pkg/apps/web/tsconfig.json",
+      "ext": ".json",
+      "bytes": 566,
+      "lines": 20
+    },
+    {
+      "path": "deploy-pkg/apps/web/vite.config.ts",
+      "ext": ".ts",
+      "bytes": 480,
+      "lines": 25
+    },
+    {
+      "path": "deploy-pkg/deploy.sh",
+      "ext": ".sh",
+      "bytes": 4341,
+      "lines": 100
+    },
+    {
+      "path": "deploy-pkg/deploy/nginx.conf",
+      "ext": ".conf",
+      "bytes": 1147,
+      "lines": 44
+    },
+    {
+      "path": "deploy-pkg/deploy/shophub-api.service",
+      "ext": ".service",
+      "bytes": 449,
+      "lines": 18
+    },
+    {
+      "path": "deploy-pkg/docs/API.md",
+      "ext": ".md",
+      "bytes": 3406,
+      "lines": 106
+    },
+    {
+      "path": "deploy-pkg/docs/README.md",
+      "ext": ".md",
+      "bytes": 3447,
+      "lines": 98
+    },
+    {
+      "path": "deploy-pkg/docs/TECH.md",
+      "ext": ".md",
+      "bytes": 4724,
+      "lines": 108
+    }
+  ]
+}

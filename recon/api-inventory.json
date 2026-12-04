@@ -1,0 +1,400 @@
+{
+  "source": "shophub-deploy-20261204.tar.gz",
+  "verifiedAt": "2026-12-04",
+  "method": "static source analysis (no build executed)",
+  "prefix": "/api/v1",
+  "totalEndpoints": 42,
+  "authSchemes": {
+    "jwt": "Authorization: Bearer <JWT HS256>",
+    "hmac-sha256": "open/catalog uses appId+timestamp+nonce signed with appSecret; payments/notify uses sorted body fields signed with PAYMENT_SECRET"
+  },
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "auth": "none",
+      "bodyParams": [
+        "username",
+        "password"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "auth": "none",
+      "bodyParams": [
+        "username",
+        "email",
+        "password",
+        "nickname"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/refresh",
+      "auth": "none",
+      "bodyParams": [
+        "refreshToken"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "auth": "jwt"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "auth": "jwt"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products",
+      "auth": "none",
+      "queryParams": [
+        "page",
+        "limit",
+        "category",
+        "keyword",
+        "sort",
+        "order",
+        "minPrice",
+        "maxPrice"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products/:id",
+      "auth": "none",
+      "pathParams": [
+        "id"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products/:id/reviews",
+      "auth": "none",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/products/:id/reviews",
+      "auth": "jwt",
+      "pathParams": [
+        "id"
+      ],
+      "bodyParams": [
+        "rating",
+        "content"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/categories",
+      "auth": "none"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/categories/:id/products",
+      "auth": "none",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/search",
+      "auth": "none",
+      "queryParams": [
+        "q",
+        "type",
+        "page",
+        "size"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cart",
+      "auth": "jwt"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cart/items",
+      "auth": "jwt",
+      "bodyParams": [
+        "productId",
+        "quantity"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/cart/items/:id",
+      "auth": "jwt",
+      "pathParams": [
+        "id"
+      ],
+      "bodyParams": [
+        "quantity"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/cart/items/:id",
+      "auth": "jwt",
+      "pathParams": [
+        "id"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/orders",
+      "auth": "jwt",
+      "bodyParams": [
+        "items[{productId,quantity}]",
+        "receiverName",
+        "receiverPhone",
+        "receiverAddress",
+        "remark"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "auth": "jwt",
+      "queryParams": [
+        "page",
+        "limit",
+        "status"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/:id",
+      "auth": "jwt",
+      "pathParams": [
+        "id"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/orders/:id/cancel",
+      "auth": "jwt",
+      "pathParams": [
+        "id"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments",
+      "auth": "jwt",
+      "bodyParams": [
+        "orderId",
+        "channel",
+        "notifyUrl"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/notify",
+      "auth": "hmac-sha256",
+      "bodyParams": [
+        "paymentNo",
+        "transactionId",
+        "orderId",
+        "amount",
+        "status",
+        "sign"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/:orderId",
+      "auth": "jwt",
+      "pathParams": [
+        "orderId"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/stats",
+      "auth": "jwt+admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "auth": "jwt+admin",
+      "queryParams": [
+        "page",
+        "limit",
+        "keyword",
+        "role"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/users/:id",
+      "auth": "jwt+admin",
+      "pathParams": [
+        "id"
+      ],
+      "bodyParams": [
+        "status",
+        "role"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/orders",
+      "auth": "jwt+admin",
+      "queryParams": [
+        "page",
+        "limit",
+        "status"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/orders/:id/status",
+      "auth": "jwt+admin",
+      "pathParams": [
+        "id"
+      ],
+      "bodyParams": [
+        "status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/products",
+      "auth": "jwt+admin",
+      "bodyParams": [
+        "categoryId",
+        "name",
+        "slug",
+        "description",
+        "price",
+        "originalPrice",
+        "stock",
+        "cover"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/products/:id",
+      "auth": "jwt+admin",
+      "pathParams": [
+        "id"
+      ],
+      "bodyParams": [
+        "name",
+        "description",
+        "price",
+        "stock",
+        "status"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/audit-logs",
+      "auth": "jwt+admin",
+      "queryParams": [
+        "page",
+        "limit",
+        "action",
+        "username"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/open/apps",
+      "auth": "jwt",
+      "bodyParams": [
+        "appName"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/open/apps",
+      "auth": "jwt"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/open/apps/:id",
+      "auth": "jwt",
+      "pathParams": [
+        "id"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/open/apps/:id/reset-secret",
+      "auth": "jwt",
+      "pathParams": [
+        "id"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/open/apps/:id",
+      "auth": "jwt",
+      "pathParams": [
+        "id"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/open/stats",
+      "auth": "jwt"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/open/catalog",
+      "auth": "hmac-sha256",
+      "queryParams": [
+        "appId",
+        "timestamp",
+        "nonce",
+        "sign",
+        "page",
+        "size"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/upload",
+      "auth": "jwt",
+      "note": "multipart field: file"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "auth": "jwt",
+      "queryParams": [
+        "unread"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/notifications/:id/read",
+      "auth": "jwt",
+      "pathParams": [
+        "id"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "auth": "none"
+    }
+  ]
+}

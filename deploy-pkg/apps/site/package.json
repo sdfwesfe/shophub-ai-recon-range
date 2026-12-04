@@ -1,0 +1,15 @@
+{
+  "name": "@shophub/site",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ShopHub official website (Nuxt 3 SSR)",
+  "scripts": {
+    "build": "nuxt generate",
+    "dev": "nuxt dev"
+  },
+  "dependencies": {
+    "nuxt": "^3.9.0",
+    "vue": "^3.4.15",
+    "vue-router": "^4.2.5"
+  }
+}
